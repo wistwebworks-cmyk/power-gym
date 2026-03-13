@@ -20,8 +20,8 @@ const Navbar = ({ currentPage = 'home' }) => {
 
   return (
     <nav id="navbar" className={menuOpen ? 'open' : ''}>
-      <a href="#home" className="logo-wrap" onClick={(e) => handleClick(e, 'home')} style={{gap: '2px'}}>
-        <img src="/src/assets/favicon.png" alt="Powersurge Logo" className="logo-icon" style={{width:'75px', height:'75px'}} />
+      <a href="#home" className="logo-wrap" onClick={(e) => handleClick(e, 'home')}>
+        <img src="/src/assets/favicon.png" alt="Powersurge Logo" className="logo-bull" />
         <div className="logo-text">
           <div className="logo-en">POWER<span>SURGE</span></div>
         </div>

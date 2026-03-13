@@ -623,28 +623,44 @@ html{scrollbar-width:thin;scrollbar-color:var(--r) var(--blk);}
 ::-webkit-scrollbar-thumb{background:var(--r);}
 
 /* mobile responsive overrides */
+@media screen and (max-width:1200px){
+  .sec, .sec-sm {padding:88px 32px;}
+}
 @media screen and (max-width:1024px){
   .sec, .sec-sm {padding:72px 24px;}
 }
 @media screen and (max-width:768px){
-  #navbar {padding:0 20px;height:60px;}
-  .logo-en {font-size:18px;}
-  .nav-links {display:none;}
-  .nav-right {display:none;}
-  .hamburger {display:flex;flex-direction:column;justify-content:space-around;width:28px;height:24px;background:none;border:none;cursor:pointer;padding:0;transition:transform .3s;}
-  .hamburger span{display:block;width:100%;height:2px;background:var(--wht);transition:transform .3s,opacity .3s;}
-  .hamburger.open span:nth-child(1){transform:rotate(45deg) translateY(6px);}
-  .hamburger.open span:nth-child(2){opacity:0;}
-  .hamburger.open span:nth-child(3){transform:rotate(-45deg) translateY(-6px);}
-  .mobile-menu{position:fixed;top:60px;left:0;right:0;bottom:0;background:var(--blk);z-index:900;display:flex;flex-direction:column;align-items:center;padding-top:40px;gap:32px;}
-  .mobile-menu ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:24px;}
-  .mobile-menu a{font-size:18px;color:var(--wht);}
-  .mobile-menu .nav-btn{margin-top:20px;}
-  /* stacks for page sections */
-  .cls-grid, .eq-grid, .t-grid, .plans-wrap, .stats-row{grid-template-columns:1fr!important;}
+  #navbar {padding:env(safe-area-inset-top,0) 16px 0 16px;height:64px;}
+  .logo-bull {width:32px;height:32px;font-size:16px;box-shadow:0 0 12px var(--r-glow);}
+  .logo-wrap {gap:6px;}
+  .logo-en {font-size:20px;letter-spacing:1px;}
+  .nav-links, .nav-right {display:none;}
+  .hamburger {width:32px;height:28px;}
+  .hamburger span{height:2px;}
+  .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(6px,6px);}
+  .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(7px,-6px);}
+  .mobile-menu{top:64px;padding-top:48px;gap:28px;}
+  .mobile-menu a{font-size:20px;padding:8px 0;}
+  .mobile-menu .nav-btn{padding:16px 32px;font-size:14px;}
+  .sec, .sec-sm {padding:64px 16px 48px;}
+  .stats-row, .cls-grid, .eq-grid, .t-grid, .plans-wrap{grid-template-columns:1fr!important;}
   .about-split, .home-about, .contact-body{grid-template-columns:1fr!important;}
-  /* slider button larger for easier touch */
-  .s-arr, .g-btn, .t-arr {width:60px;height:60px;font-size:24px;}
+  .trainers-grid-full{grid-template-columns:repeat(2,1fr)!important;}
+  .gs-track{padding:0 16px;gap:8px;}
+  .gs-card{flex:0 0 280px;height:200px;}
+  .tour-img{height:380px;}
+  .f-row{grid-template-columns:1fr;}
+  .faq-q{padding:24px 16px;}
+  .s-arr, .g-btn, .t-arr, .hamburger, .faq-icon {width:52px;height:52px;font-size:22px;}
+  .hero-wrap{height:85vh;}
+  .h-slide{padding:0 16px 64px;}
+  .s-dots{bottom:64px;right:16px;}
+  .ft-grid{grid-template-columns:1fr;gap:24px;}
+  .ft-col-title{margin-bottom:12px;}
+}
+@media (max-width:480px){
+  .logo-bull {width:28px;height:28px;font-size:14px;}
+  .logo-en {font-size:18px;}
 }
 @media screen and (max-width:480px){
   .h-title{font-size:clamp(36px,8vw,80px);}

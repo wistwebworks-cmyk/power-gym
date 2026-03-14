@@ -43,8 +43,12 @@ const Navbar = ({ currentPage = 'home' }) => {
     }
   }, [menuOpen])
 
+  const mobileMenuStyle = menuOpen
+    ? { opacity: 1, pointerEvents: 'auto', transform: 'translateY(0)' }
+    : undefined
+
   return (
-    <nav id="navbar" className={menuOpen ? 'open' : ''}>
+    <nav id="navbar" className={menuOpen ? 'open' : ''} data-open={menuOpen}>
       <a href="#home" className="logo-wrap" onClick={(e) => handleClick(e, 'home')}>
         <img src={logo} alt="Powersurge Logo" className="logo-bull" />
         <div className="logo-text">
@@ -54,10 +58,15 @@ const Navbar = ({ currentPage = 'home' }) => {
 
       <button
         className={"hamburger" + (menuOpen ? ' open' : '')}
+        type="button"
         aria-label="Toggle navigation"
         aria-expanded={menuOpen}
         aria-controls="mobile-menu"
-        onClick={() => setMenuOpen(o => !o)}
+        onClick={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          setMenuOpen(o => !o)
+        }}
       >
         <span />
         <span />
@@ -92,12 +101,17 @@ const Navbar = ({ currentPage = 'home' }) => {
         role="dialog"
         aria-modal="true"
         aria-hidden={!menuOpen}
-        onClick={() => setMenuOpen(false)}
+        style={mobileMenuStyle}
+        onMouseDown={() => setMenuOpen(false)}
       >
-        <div className="mobile-menu-inner" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="mobile-menu-inner"
+          onMouseDown={(e) => e.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
+        >
           <div className="mobile-menu-header">
             <div className="mobile-title">Menu</div>
-            <button className="mobile-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+            <button className="mobile-close" type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
               <span />
               <span />
             </button>

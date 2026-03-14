@@ -145,6 +145,12 @@ html.nav-open {
   gap: 5px;
   padding: 0;
   transition: border-color 0.2s, background 0.2s;
+  z-index: 1002;
+}
+
+.nav-open .hamburger {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hamburger span {
@@ -175,6 +181,9 @@ html.nav-open {
 .mobile-menu {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100svh;
   z-index: 1000;
   background: rgba(6, 6, 6, 0.92);
   backdrop-filter: blur(14px);
@@ -184,12 +193,14 @@ html.nav-open {
   transition: opacity 0.3s ease, transform 0.3s ease;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  visibility: hidden;
 }
 
 .mobile-menu.open {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
+  visibility: visible;
 }
 
 .mobile-menu-inner {

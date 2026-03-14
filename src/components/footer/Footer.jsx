@@ -1,4 +1,5 @@
 import React from 'react'
+import logo from '../../assets/favicon.png'
 
 const Footer = () => {
   const handleClick = (e, page) => {
@@ -64,7 +65,7 @@ const Footer = () => {
         <div>
           <div className="ft-copy">© {year} Powersurge Gym. All rights reserved. | Built & Designed By <span className='wist'>Wist Webworks</span></div>
         </div>
-        <div className="ft-sig"><img src="/src/assets/favicon.png" alt="Powersurge Logo" className="ft-logo-icon" /> POWERSURGE</div>
+        <div className="ft-sig"><img src={logo} alt="Powersurge Logo" className="ft-logo-icon" /> POWERSURGE</div>
       </div>
     </footer>
   )

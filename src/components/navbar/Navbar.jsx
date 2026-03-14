@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react'
+import logo from '../../assets/favicon.png'
+import './Navbar.css'
 
 const Navbar = ({ currentPage = 'home' }) => {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -9,7 +11,15 @@ const Navbar = ({ currentPage = 'home' }) => {
     setMenuOpen(false)
   }
 
-  // close mobile menu when escape pressed
+  const navItems = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'membership', label: 'Pricing' },
+    { id: 'trainers', label: 'Trainers' },
+    { id: 'contact', label: 'Contact' }
+  ]
+
+  // close mobile menu when escape pressed & add body class
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape' && menuOpen) setMenuOpen(false)
@@ -18,10 +28,25 @@ const Navbar = ({ currentPage = 'home' }) => {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
+  useEffect(() => {
+    const root = document.documentElement
+    if (menuOpen) {
+      root.classList.add('nav-open')
+      document.body.classList.add('nav-open')
+    } else {
+      root.classList.remove('nav-open')
+      document.body.classList.remove('nav-open')
+    }
+    return () => {
+      root.classList.remove('nav-open')
+      document.body.classList.remove('nav-open')
+    }
+  }, [menuOpen])
+
   return (
     <nav id="navbar" className={menuOpen ? 'open' : ''}>
       <a href="#home" className="logo-wrap" onClick={(e) => handleClick(e, 'home')}>
-        <img src="/src/assets/favicon.png" alt="Powersurge Logo" className="logo-bull" />
+        <img src={logo} alt="Powersurge Logo" className="logo-bull" />
         <div className="logo-text">
           <div className="logo-en">POWER<span>SURGE</span></div>
         </div>
@@ -30,6 +55,8 @@ const Navbar = ({ currentPage = 'home' }) => {
       <button
         className={"hamburger" + (menuOpen ? ' open' : '')}
         aria-label="Toggle navigation"
+        aria-expanded={menuOpen}
+        aria-controls="mobile-menu"
         onClick={() => setMenuOpen(o => !o)}
       >
         <span />
@@ -38,11 +65,18 @@ const Navbar = ({ currentPage = 'home' }) => {
       </button>
 
       <ul className="nav-links" id="navLinks">
-        <li><a href="#home" onClick={(e) => handleClick(e, 'home')} data-page="home" className={currentPage === 'home' ? 'active' : ''}>Home</a></li>
-        <li><a href="#about" onClick={(e) => handleClick(e, 'about')} data-page="about" className={currentPage === 'about' ? 'active' : ''}>About</a></li>
-        <li><a href="#membership" onClick={(e) => handleClick(e, 'membership')} data-page="membership" className={currentPage === 'membership' ? 'active' : ''}>Pricing</a></li>
-        <li><a href="#trainers" onClick={(e) => handleClick(e, 'trainers')} data-page="trainers" className={currentPage === 'trainers' ? 'active' : ''}>Trainers</a></li>
-        <li><a href="#contact" onClick={(e) => handleClick(e, 'contact')} data-page="contact" className={currentPage === 'contact' ? 'active' : ''}>Contact</a></li>
+        {navItems.map((item) => (
+          <li key={item.id}>
+            <a
+              href={`#${item.id}`}
+              onClick={(e) => handleClick(e, item.id)}
+              data-page={item.id}
+              className={currentPage === item.id ? 'active' : ''}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
 
       <div className="nav-right">
@@ -52,20 +86,40 @@ const Navbar = ({ currentPage = 'home' }) => {
       </div>
 
       {/* mobile overlay menu */}
-      {menuOpen && (
-        <div className="mobile-menu">
-          <ul>
-            <li><a href="#home" onClick={(e) => handleClick(e, 'home')} className={currentPage === 'home' ? 'active' : ''}>Home</a></li>
-            <li><a href="#about" onClick={(e) => handleClick(e, 'about')} className={currentPage === 'about' ? 'active' : ''}>About</a></li>
-            <li><a href="#membership" onClick={(e) => handleClick(e, 'membership')} className={currentPage === 'membership' ? 'active' : ''}>Pricing</a></li>
-            <li><a href="#trainers" onClick={(e) => handleClick(e, 'trainers')} className={currentPage === 'trainers' ? 'active' : ''}>Trainers</a></li>
-            <li><a href="#contact" onClick={(e) => handleClick(e, 'contact')} className={currentPage === 'contact' ? 'active' : ''}>Contact</a></li>
+      <div
+        className={"mobile-menu" + (menuOpen ? ' open' : '')}
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!menuOpen}
+        onClick={() => setMenuOpen(false)}
+      >
+        <div className="mobile-menu-inner" onClick={(e) => e.stopPropagation()}>
+          <div className="mobile-menu-header">
+            <div className="mobile-title">Menu</div>
+            <button className="mobile-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+              <span />
+              <span />
+            </button>
+          </div>
+          <ul className="mobile-links">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={(e) => handleClick(e, item.id)}
+                  className={currentPage === item.id ? 'active' : ''}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
-          <a href="#membership" onClick={(e) => handleClick(e, 'membership')} className="nav-btn">
+          <a href="#membership" onClick={(e) => handleClick(e, 'membership')} className="nav-btn mobile-cta">
             Join Now
           </a>
         </div>
-      )}
+      </div>
     </nav>
   )
 }
